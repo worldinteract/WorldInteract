@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b4048"/></marker><marker id="amo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ff5b2e"/></marker></defs></svg>
 <a class="skip" href="#overview">Skip to content</a>
 
 <header class="nav" id="nav">
@@ -116,6 +117,200 @@
       <p class="section-sub">External pushes and contact impulses both change an object's velocity. WorldInteract routes both through the same velocity increment, so the generator only has to learn how each material responds to a velocity change, and the physics controller decides when and how momentum is exchanged.</p>
     </div>
 
+    <div class="arch reveal" id="architecture">
+      <div class="arch-head">
+        <h3>Architecture</h3>
+        <div class="arch-legend">
+          <span><i class="lg-enc"></i>VAE encoder ℰ</span>
+          <span><i class="lg-chip"></i>Patch embedding</span>
+          <span><i class="lg-new"></i>New zero-init branch</span>
+        </div>
+      </div>
+      <p class="arch-label">(a) Training</p>
+      <div class="arch-scroll">
+        <div class="arch-train">
+          <figure class="arch-stage st1">
+            <figcaption><b>Stage 1</b>Material behavior learning</figcaption>
+            <svg viewBox="0 0 360 292" role="img" aria-label="Stage 1: the DiT learns material behavior from interaction-free videos conditioned on the push control">
+              <text x="68" y="18" class="a-lab">Interaction-free video</text>
+              <image href="assets/img/arch/s_gt2.jpg" x="26" y="30" width="104" height="60" class="a-img"/>
+              <image href="assets/img/arch/s_gt1.jpg" x="20" y="36" width="104" height="60" class="a-img"/>
+              <image href="assets/img/arch/s_gt0.jpg" x="14" y="42" width="104" height="60" class="a-img"/>
+              <image href="assets/img/arch/s_push.jpg" x="14" y="184" width="104" height="60" class="a-img"/>
+              <text x="66" y="262" class="a-lab">Push control <tspan class="a-it">c</tspan><tspan class="a-sup" dy="-5">u</tspan></text>
+              <polygon points="138,50 160,60 160,92 138,102" class="a-enc"/><text x="149" y="81" class="a-encl">ℰ</text>
+              <polygon points="138,188 160,198 160,230 138,240" class="a-enc"/><text x="149" y="219" class="a-encl">ℰ</text>
+              <text x="149" y="118" class="a-tiny">frozen VAE</text>
+              <image href="assets/img/arch/noise.png" x="183" y="10" width="30" height="30" class="a-img"/>
+              <text x="216" y="29" class="a-tiny" text-anchor="start">noise</text>
+              <rect x="170" y="63" width="56" height="26" rx="8" class="a-chip c-pre"/><text x="198" y="81" class="a-chipl">P<tspan class="a-sub" dy="4">pre</tspan></text>
+              <rect x="170" y="201" width="56" height="26" rx="8" class="a-chip c-u new"/><text x="198" y="219" class="a-chipl">P<tspan class="a-sub" dy="4">u</tspan></text>
+              <g class="a-dit">
+                <rect x="250" y="88" width="14" height="114" rx="5"/><rect x="268" y="72" width="14" height="146" rx="5"/><rect x="286" y="60" width="14" height="170" rx="5"/><rect x="304" y="72" width="14" height="146" rx="5"/><rect x="322" y="88" width="14" height="114" rx="5"/>
+              </g>
+              <rect x="261" y="133" width="64" height="26" rx="8" class="a-ditl"/><text x="293" y="151" class="a-ditt">DiT</text>
+              <image href="assets/img/arch/s_first.jpg" x="248" y="6" width="56" height="32" class="a-img"/>
+              <text x="309" y="19" class="a-tiny" text-anchor="start">first</text><text x="309" y="31" class="a-tiny" text-anchor="start">frame</text>
+              <text x="293" y="282" class="a-lab">Text prompt</text>
+              <g class="a-arrows">
+                <path d="M120 72 L134 74"/><path d="M162 76 L166 76"/><path d="M198 40 L198 59"/>
+                <path d="M120 214 L134 214"/><path d="M162 214 L166 214"/>
+                <path d="M226 76 C 240 76, 236 112, 246 114"/><path d="M226 214 C 240 214, 236 182, 246 180"/>
+                <path d="M276 40 L289 56"/><path d="M293 268 L293 234"/>
+              </g>
+            </svg>
+          </figure>
+          <figure class="arch-stage st2">
+            <figcaption><b>Stage 2</b>Causal state propagation</figcaption>
+            <svg viewBox="0 0 520 292" role="img" aria-label="Stage 2: block-causal DiT with scene memory (tracking and positional maps) and a physics map branch">
+              <text x="68" y="18" class="a-lab">Interaction-free video</text>
+              <image href="assets/img/arch/s_gt2.jpg" x="26" y="30" width="104" height="60" class="a-img"/>
+              <image href="assets/img/arch/s_gt1.jpg" x="20" y="36" width="104" height="60" class="a-img"/>
+              <image href="assets/img/arch/s_gt0.jpg" x="14" y="42" width="104" height="60" class="a-img"/>
+              <image href="assets/img/arch/s_push.jpg" x="14" y="184" width="104" height="60" class="a-img"/>
+              <text x="66" y="262" class="a-lab">Push control <tspan class="a-it">c</tspan><tspan class="a-sup" dy="-5">u</tspan></text>
+              <polygon points="138,50 160,60 160,92 138,102" class="a-enc"/><text x="149" y="81" class="a-encl">ℰ</text>
+              <polygon points="138,188 160,198 160,230 138,240" class="a-enc"/><text x="149" y="219" class="a-encl">ℰ</text>
+              <image href="assets/img/arch/noise.png" x="183" y="10" width="30" height="30" class="a-img"/>
+              <rect x="170" y="63" width="56" height="26" rx="8" class="a-chip c-pre"/><text x="198" y="81" class="a-chipl">P<tspan class="a-sub" dy="4">pre</tspan></text>
+              <rect x="170" y="201" width="56" height="26" rx="8" class="a-chip c-u"/><text x="198" y="219" class="a-chipl">P<tspan class="a-sub" dy="4">u</tspan></text>
+              <g class="a-dit causal">
+                <rect x="250" y="88" width="14" height="114" rx="5"/><rect x="268" y="72" width="14" height="146" rx="5"/><rect x="286" y="60" width="14" height="170" rx="5"/><rect x="304" y="72" width="14" height="146" rx="5"/><rect x="322" y="88" width="14" height="114" rx="5"/>
+              </g>
+              <rect x="254" y="126" width="78" height="40" rx="9" class="a-ditl"/><text x="293" y="142" class="a-ditt sm">Causal</text><text x="293" y="158" class="a-ditt sm">DiT</text>
+              <text x="293" y="266" class="a-lab">Text prompt</text><text x="293" y="282" class="a-lab">&amp; first frame</text>
+              <rect x="356" y="6" width="158" height="188" rx="14" class="a-mem"/>
+              <text x="435" y="24" class="a-memt">Scene memory</text>
+              <rect x="362" y="52" width="46" height="26" rx="8" class="a-chip c-trk new"/><text x="385" y="70" class="a-chipl">P<tspan class="a-sub" dy="4">trk</tspan></text>
+              <polygon points="430,46 414,54 414,76 430,84" class="a-enc"/><text x="422" y="70" class="a-encl sm">ℰ</text>
+              <image href="assets/img/arch/s_trk.png" x="436" y="38" width="72" height="42" class="a-img"/>
+              <text x="472" y="94" class="a-tiny">tracking <tspan class="a-it">c</tspan><tspan class="a-sup2" dy="-4">trk</tspan></text>
+              <rect x="362" y="130" width="46" height="26" rx="8" class="a-chip c-pos new"/><text x="385" y="148" class="a-chipl">P<tspan class="a-sub" dy="4">pos</tspan></text>
+              <polygon points="430,124 414,132 414,154 430,162" class="a-enc"/><text x="422" y="148" class="a-encl sm">ℰ</text>
+              <image href="assets/img/arch/s_pos.jpg" x="436" y="116" width="72" height="42" class="a-img"/>
+              <text x="472" y="172" class="a-tiny">positional <tspan class="a-it">c</tspan><tspan class="a-sup2" dy="-4">pos</tspan></text>
+              <rect x="362" y="222" width="46" height="26" rx="8" class="a-chip c-p new"/><text x="385" y="240" class="a-chipl">P<tspan class="a-sub" dy="4">p</tspan></text>
+              <polygon points="430,216 414,224 414,246 430,254" class="a-enc"/><text x="422" y="240" class="a-encl sm">ℰ</text>
+              <image href="assets/img/arch/s_phys.jpg" x="436" y="208" width="72" height="42" class="a-img"/>
+              <text x="472" y="266" class="a-tiny">physics map <tspan class="a-it">c</tspan><tspan class="a-sup2" dy="-4">p</tspan></text>
+              <g class="a-arrows">
+                <path d="M120 72 L134 74"/><path d="M162 76 L166 76"/><path d="M198 40 L198 59"/>
+                <path d="M120 214 L134 214"/><path d="M162 214 L166 214"/>
+                <path d="M226 76 C 240 76, 236 112, 246 114"/><path d="M226 214 C 240 214, 236 182, 246 180"/>
+                <path d="M293 252 L293 234"/>
+                <path d="M436 60 L432 62"/><path d="M412 65 L410 65"/>
+                <path d="M360 65 C 350 65, 350 104, 340 108"/><path d="M360 143 C 352 143, 350 140, 340 140"/><path d="M360 235 C 350 235, 350 176, 340 172"/>
+              </g>
+            </svg>
+          </figure>
+          <figure class="arch-stage st3">
+            <figcaption><b>Stage 3</b>Material-Aware RL</figcaption>
+            <svg viewBox="0 0 380 292" role="img" aria-label="Stage 3: K rollouts scored by physical rewards; Diffusion-DPO on LoRA adapters prefers the better rollout">
+              <text x="66" y="18" class="a-lab">Text prompt</text>
+              <text x="58" y="44" class="a-tiny">first frame</text>
+              <image href="assets/img/arch/i_first.jpg" x="10" y="50" width="96" height="55" class="a-img"/>
+              <text x="58" y="160" class="a-tiny">maps</text>
+              <image href="assets/img/arch/s_pos.jpg" x="22" y="166" width="88" height="51" class="a-img"/>
+              <image href="assets/img/arch/s_push.jpg" x="16" y="172" width="88" height="51" class="a-img"/>
+              <image href="assets/img/arch/i_trk.png" x="10" y="178" width="88" height="51" class="a-img"/>
+              <polygon points="114,60 132,68 132,96 114,104" class="a-enc"/><text x="123" y="87" class="a-encl sm">ℰ</text>
+              <polygon points="114,182 132,190 132,218 114,226" class="a-enc"/><text x="123" y="209" class="a-encl sm">ℰ</text>
+              <g class="a-dit causal">
+                <rect x="148" y="66" width="13" height="104" rx="5"/><rect x="164" y="52" width="13" height="132" rx="5"/><rect x="180" y="42" width="13" height="152" rx="5"/><rect x="196" y="52" width="13" height="132" rx="5"/><rect x="212" y="66" width="13" height="104" rx="5"/>
+              </g>
+              <rect x="150" y="98" width="74" height="40" rx="9" class="a-ditl"/><text x="187" y="114" class="a-ditt sm">Causal</text><text x="187" y="130" class="a-ditt sm">DiT</text>
+              <path d="M187 214 c -8 -10 -2 -16 2 -24 c 1 8 9 10 7 20 c 3 -2 4 -5 4 -8 c 5 8 2 18 -6 20 c -4 1 -7 -2 -7 -8z" class="a-flame"/>
+              <text x="205" y="226" class="a-tiny" text-anchor="start">LoRA</text>
+              <text x="284" y="26" class="a-lab">K rollouts</text>
+              <image href="assets/img/arch/i_chunk2.jpg" x="256" y="34" width="62" height="36" class="a-img"/>
+              <image href="assets/img/arch/x_lose.jpg" x="250" y="40" width="62" height="36" class="a-img"/>
+              <image href="assets/img/arch/i_chunk1.jpg" x="244" y="46" width="62" height="36" class="a-img"/>
+              <g class="a-rew">
+                <rect x="326" y="36" width="48" height="24" rx="7" class="r1"/><text x="350" y="53">r<tspan class="a-sub" dy="3">disp</tspan></text>
+                <rect x="326" y="66" width="48" height="24" rx="7" class="r2"/><text x="350" y="83">r<tspan class="a-sub" dy="3">Δv</tspan></text>
+                <rect x="326" y="96" width="48" height="24" rx="7" class="r3"/><text x="350" y="113">r<tspan class="a-sub" dy="3">rel</tspan></text>
+                <rect x="326" y="126" width="48" height="24" rx="7" class="r4"/><text x="350" y="143">r<tspan class="a-sub" dy="3">sync</tspan></text>
+              </g>
+              <image href="assets/img/arch/x_lose.jpg" x="244" y="186" width="62" height="36" class="a-img lose"/>
+              <rect x="244" y="186" width="62" height="36" rx="5" class="a-lose"/>
+              <image href="assets/img/arch/x_win.jpg" x="312" y="186" width="62" height="36" class="a-img win"/>
+              <rect x="312" y="186" width="62" height="36" rx="5" class="a-win"/>
+              <text x="275" y="238" class="a-tiny"><tspan class="a-it">x</tspan><tspan class="a-sup2" dy="-4">l</tspan><tspan dy="4"> ✗</tspan></text>
+              <text x="343" y="238" class="a-tiny"><tspan class="a-it">x</tspan><tspan class="a-sup2" dy="-4">w</tspan><tspan dy="4"> ✓</tspan></text>
+              <rect x="140" y="252" width="94" height="26" rx="9" class="a-dpo"/><text x="187" y="270" class="a-dpot">Diffusion-DPO</text>
+              <g class="a-arrows">
+                <path d="M106 24 C 150 24, 187 22, 187 38"/>
+                <path d="M106 80 L110 81"/><path d="M134 82 L144 96"/>
+                <path d="M104 204 L110 204"/><path d="M134 204 L144 168"/>
+                <path d="M226 118 C 236 118, 236 66, 240 64"/>
+                <path d="M318 58 L322 52"/>
+                <path d="M350 152 L350 182"/>
+                <path d="M244 204 C 226 204, 236 264, 238 265"/>
+                <path d="M187 250 L187 222"/>
+              </g>
+            </svg>
+          </figure>
+        </div>
+      </div>
+      <p class="arch-label">(b) Inference</p>
+      <div class="arch-scroll">
+        <figure class="arch-infer">
+          <svg viewBox="0 0 1320 262" role="img" aria-label="Inference loop: user push, physics controller computes velocity increments, scene memory updates, causal DiT generates the next chunk">
+            <text x="79" y="22" class="a-lab">First frame</text>
+            <image href="assets/img/arch/i_first.jpg" x="14" y="30" width="130" height="75" class="a-img"/>
+            <text x="79" y="128" class="a-lab">Text prompt</text>
+            <text x="79" y="146" class="a-quote">“The brown leather box is pushed</text>
+            <text x="79" y="160" class="a-quote">and slides across the ground,</text>
+            <text x="79" y="174" class="a-quote">keeping its shape. It hits the red</text>
+            <text x="79" y="188" class="a-quote">bean bag, which squashes and</text>
+            <text x="79" y="202" class="a-quote">springs back.”</text>
+            <text x="241" y="22" class="a-lab">User interaction</text>
+            <image href="assets/img/arch/i_first.jpg" x="176" y="30" width="130" height="75" class="a-img"/>
+            <path d="M246 88 L231 70" class="a-push"/><path d="M226 72 L230 65 L237 70" class="a-pushh"/><circle cx="246" cy="88" r="3.2" class="a-pusht"/>
+            <rect x="336" y="10" width="232" height="224" rx="16" class="a-ctrl"/>
+            <text x="452" y="32" class="a-ctrlt">Physics controller</text>
+            <rect x="356" y="44" width="192" height="30" rx="10" class="a-vlm"/>
+            <text x="452" y="64" class="a-vlmt">VLM → <tspan class="a-it">m̂</tspan>, <tspan class="a-it">ê</tspan> · depth + tracks → contacts</text>
+            <path d="M372 168 c -4 -26 8 -46 30 -48 c 20 -2 34 10 34 30 c 0 18 -12 26 -32 26 c -16 0 -30 2 -32 -8z" class="a-bag"/>
+            <rect x="452" y="140" width="34" height="32" rx="4" class="a-box"/>
+            <rect x="500" y="140" width="34" height="32" rx="4" class="a-ghost"/>
+            <path d="M540 128 L470 128" class="a-move"/>
+            <path d="M440 108 L400 108" class="a-dvj"/><text x="420" y="100" class="a-dvl j">Δv<tspan class="a-sub" dy="3">j</tspan></text>
+            <path d="M480 196 L520 196" class="a-dvi"/><text x="500" y="216" class="a-dvl i">Δv<tspan class="a-sub" dy="3">i</tspan></text>
+            <text x="452" y="226" class="a-tiny">frictionless central collision</text>
+            <image href="assets/img/arch/i_push.jpg" x="596" y="56" width="110" height="63" class="a-img"/>
+            <text x="651" y="138" class="a-lab">Push control <tspan class="a-it">c</tspan><tspan class="a-sup" dy="-5">u</tspan></text>
+            <image href="assets/img/arch/i_phys.jpg" x="718" y="56" width="110" height="63" class="a-img"/>
+            <text x="773" y="138" class="a-lab">Physics map <tspan class="a-it">c</tspan><tspan class="a-sup" dy="-5">p</tspan></text>
+            <rect x="846" y="10" width="248" height="160" rx="16" class="a-mem"/>
+            <text x="970" y="32" class="a-memt">Scene memory</text>
+            <image href="assets/img/arch/i_pos.png" x="858" y="56" width="106" height="61" class="a-img"/>
+            <image href="assets/img/arch/i_trk.png" x="976" y="56" width="106" height="61" class="a-img"/>
+            <text x="911" y="138" class="a-lab">Positional <tspan class="a-it">c</tspan><tspan class="a-sup" dy="-5">pos</tspan></text>
+            <text x="1029" y="138" class="a-lab">Tracking <tspan class="a-it">c</tspan><tspan class="a-sup" dy="-5">trk</tspan></text>
+            <g class="a-dit causal">
+              <rect x="1112" y="52" width="12" height="80" rx="5"/><rect x="1127" y="40" width="12" height="104" rx="5"/><rect x="1142" y="32" width="12" height="120" rx="5"/><rect x="1157" y="40" width="12" height="104" rx="5"/><rect x="1172" y="52" width="12" height="80" rx="5"/>
+            </g>
+            <rect x="1113" y="72" width="70" height="40" rx="9" class="a-ditl"/><text x="1148" y="88" class="a-ditt sm">Causal</text><text x="1148" y="104" class="a-ditt sm">DiT</text>
+            <text x="1258" y="22" class="a-lab">Generated chunk</text>
+            <image href="assets/img/arch/i_chunk0.jpg" x="1212" y="34" width="96" height="55" class="a-img"/>
+            <image href="assets/img/arch/i_chunk1.jpg" x="1206" y="42" width="96" height="55" class="a-img"/>
+            <image href="assets/img/arch/i_chunk2.jpg" x="1200" y="50" width="96" height="55" class="a-img"/>
+            <g class="a-arrows">
+              <path d="M144 68 L172 68"/>
+              <path d="M306 68 L332 68"/>
+              <path d="M568 88 L592 88"/>
+              <path d="M830 88 L842 88"/>
+              <path d="M1094 92 L1108 92"/>
+              <path d="M1186 80 L1196 80"/>
+            </g>
+            <path d="M1248 108 L1248 206 L970 206 L970 174" class="a-loop"/>
+            <text x="1109" y="224" class="a-tiny">update memory from each decoded chunk</text>
+          </svg>
+        </figure>
+      </div>
+    </div>
+
     <div class="idea reveal">
       <div class="idea-eq">
         <div class="eq-label">Velocity-increment interface</div>
@@ -155,7 +350,7 @@
         <div class="stage-num">03</div>
         <h3>Material-Aware RL</h3>
         <p>Verifiable physical rewards on generated rollouts score displacement accuracy, agreement with requested <span class="tex-inline" data-tex="\Delta\mathbf{v}"></span>, relative behavior across paired inputs and event timing. Diffusion-DPO with LoRA prefers rollouts that respect physics, including contact scenes from the controller.</p>
-        <ul><li><span class="tex-inline" data-tex="r_{disp},\ r_{\Delta v},\ r_{rel},\ r_{sync}"></span></li><li>Distilled to 4 steps · 8 fps on one H100</li></ul>
+        <ul><li><span class="tex-inline" data-tex="r_{disp},\ r_{\Delta v},\ r_{rel},\ r_{sync}"></span></li><li>Distilled to a 4-step causal student</li></ul>
       </article>
     </div>
 

@@ -30,8 +30,8 @@ window.SITE = {
  "dataset": [
   {
    "cat": "rigid",
-   "src": "assets/videos/dataset/r10k_57214.mp4",
-   "poster": "assets/videos/dataset/r10k_57214.jpg"
+   "src": "assets/videos/dataset/r10k_58727.mp4",
+   "poster": "assets/videos/dataset/r10k_58727.jpg"
   },
   {
    "cat": "rigid",
@@ -630,25 +630,6 @@ window.SITE = {
    "poster": "assets/videos/stream_compare/e13_book_pillow.jpg",
    "pushes": 0,
    "actions": [],
-   "methods": [
-    "WorldInteract",
-    "StreamForce",
-    "RealWonder",
-    "FlashMotion"
-   ]
-  },
-  {
-   "id": "e14_rock_seatcushion",
-   "title": "Patio",
-   "src": "assets/videos/stream_compare/e14_rock_seatcushion.mp4",
-   "poster": "assets/videos/stream_compare/e14_rock_seatcushion.jpg",
-   "pushes": 4,
-   "actions": [
-    "The brown rock is pushed and slides across the ground, keeping its shape. it hits the orange seat cushion, which squashes and springs back; the terracotta flower pot stays still.",
-    "The terracotta flower pot is pushed and slides across the ground, keeping its shape. it hits the orange seat cushion, which squashes and springs back; the brown rock stays still.",
-    "The brown rock is pushed and slides across the ground, keeping its shape. it does not touch any other object; the other 2 objects stay still.",
-    "The brown rock is pushed and slides across the ground, keeping its shape. it hits the orange seat cushion, which squashes and springs back; the terracotta flower pot stays still."
-   ],
    "methods": [
     "WorldInteract",
     "StreamForce",
