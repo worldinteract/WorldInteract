@@ -192,7 +192,9 @@
   }
 
   function setupStream() {
-    const scenes = S.stream || []; if (!scenes.length) return;
+    const scenes = (S.stream || []).slice(); if (!scenes.length) return;
+    const first = scenes.findIndex(s => s.id === "kitchen");
+    if (first > 0) scenes.unshift(scenes.splice(first, 1)[0]);
     const root = $("#streamPlayer"), rail = $("#streamRail"), svg = $(".arrow-layer", root), marks = $(".pb-marks", root);
     let cur = null;
     const player = new Player(root, {
@@ -239,7 +241,7 @@
 
   function setupStreamCompare() {
     const items = S.streamCompare || []; if (!items.length) return;
-    const order = ["playroom", "kitchen", "snowyard", "xmas", "livingroom", "rigid_multi", "e08_mug_cushion", "e09_storagebox_foamcube", "e22_tissuebox_pillow", "e18_crate_zafu", "r19_container_container", "e13_book_pillow", "e01_block_pillow", "e03_rock_foamcushion", "e14_rock_seatcushion"];
+    const order = ["snowyard", "playroom", "kitchen", "xmas", "livingroom", "rigid_multi", "e08_mug_cushion", "e09_storagebox_foamcube", "e22_tissuebox_pillow", "e18_crate_zafu", "r19_container_container", "e13_book_pillow", "e01_block_pillow", "e03_rock_foamcushion", "e14_rock_seatcushion"];
     items.sort((a, b) => (order.indexOf(a.id) + 99 * (order.indexOf(a.id) < 0)) - (order.indexOf(b.id) + 99 * (order.indexOf(b.id) < 0)));
     const root = $("#scPlayer"), tabs = $("#scTabs"), labels = $(".cell-labels", root), list = $("#scActions");
     const player = new Player(root);
