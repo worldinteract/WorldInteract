@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorldInteract: Controllable Streaming Video Generation for Multi-Material Interactions</title>
+<meta name="description" content="WorldInteract is a streaming video generation framework that composes cross-material interactions from a learned material-behavior generator and a physics controller connected by a shared velocity-increment interface.">
+<meta property="og:title" content="WorldInteract">
+<meta property="og:description" content="Controllable streaming video generation for multi-material interactions.">
+<meta property="og:image" content="assets/videos/teaser.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="WorldInteract home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="20" r="7" class="bm-a"/><rect x="17" y="6" width="11" height="11" rx="3" class="bm-b"/><path d="M5 9 L13 13" class="bm-arrow"/><path d="M10.4 9.6 L13 13 L8.9 13.4" class="bm-arrow"/></svg>
+      <span>WorldInteract</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#method">Method</a>
+      <a href="#streaming">Streaming</a>
+      <a href="#compare">Comparisons</a>
+      <a href="#physics">Physics</a>
+      <a href="#results">Results</a>
+      <a href="#citation">Citation</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-head">
+      <p class="eyebrow"><span class="dot"></span>Controllable streaming video generation</p>
+      <h1 class="title">World<span class="title-accent">Interact</span></h1>
+      <p class="subtitle">Controllable Streaming Video Generation for <em>Multi-Material</em> Interactions</p>
+      <p class="authors">Anonymous Authors</p>
+      <p class="venue">Under review</p>
+      <div class="buttons">
+        <a class="btn btn-dark" href="#" data-soon="Paper"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg>Paper</a>
+        <a class="btn" href="#" data-soon="arXiv"><svg viewBox="0 0 24 24"><path d="M5 19 L12 5 L19 19"/><path d="M8 13h8"/></svg>arXiv</a>
+        <a class="btn" href="#" data-soon="Code"><svg viewBox="0 0 24 24"><path d="M9 18c-4 1.2-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>Code</a>
+        <a class="btn" href="#film"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" class="fill"/></svg>Demo video</a>
+      </div>
+    </div>
+
+    <figure class="teaser">
+      <div class="teaser-stage">
+        <div class="monitor">
+          <div class="monitor-bar"><span></span><span></span><span></span><em>One streaming rollout · four interactions</em></div>
+          <div class="monitor-screen">
+            <video id="teaser" muted playsinline loop preload="auto" autoplay></video>
+            <div class="teaser-progress" id="teaserProgress"></div>
+          </div>
+        </div>
+        <ol class="callouts" id="callouts">
+          <li data-i="0"><b>A</b><span>Push the block</span><small>rigid</small></li>
+          <li data-i="1"><b>B</b><span>Pull the glass</span><small>fluid</small></li>
+          <li data-i="2"><b>C</b><span>Push the truck</span><small>rigid</small></li>
+          <li data-i="3"><b>D</b><span>Spread the sand</span><small>granular</small></li>
+        </ol>
+      </div>
+      <figcaption>WorldInteract enables interactions among multiple objects with diverse materials during streaming video generation. All four interactions take place within a single video generation process.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stats" id="overview">
+  <div class="wrap stats-grid">
+    <div class="stat reveal"><div class="stat-num" data-count="90" data-suffix="%">90%</div><div class="stat-label">push success on real images</div><div class="stat-ref">best baseline 67%</div></div>
+    <div class="stat reveal"><div class="stat-num" data-count="5.2" data-suffix="°" data-dec="1">5.2°</div><div class="stat-label">median direction error</div><div class="stat-ref">best baseline 10.1°</div></div>
+    <div class="stat reveal"><div class="stat-num" data-count="63.0" data-dec="1">63.0</div><div class="stat-label">Physics-IQ score (verified)</div><div class="stat-ref">best baseline 48.0</div></div>
+    <div class="stat reveal"><div class="stat-num" data-count="22">22</div><div class="stat-label">material classes in 30k interaction-free clips</div><div class="stat-ref">rigid · elastic · fluid · granular</div></div>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <div class="wrap">
+    <div class="section-head light reveal">
+      <p class="kicker">Demo</p>
+      <h2>Push anything, anytime, <em>while the video streams</em></h2>
+    </div>
+    <div class="film-frame reveal">
+      <video id="filmVideo" controls playsinline preload="none"></video>
+      <button class="film-play" id="filmPlay" aria-label="Play demo video"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span>Watch the demo</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="abstract" id="abstract">
+  <div class="wrap narrow">
+    <div class="section-head reveal">
+      <p class="kicker">Abstract</p>
+      <h2>Material behavior <span class="x">×</span> contact response</h2>
+    </div>
+    <p class="lead reveal">Video world models aim to create interactive physical worlds that capture how diverse materials move and interact. Yet material-dependent dynamics remain underexplored in controllable video generation, limiting reliable control in scenes with different materials.</p>
+    <p class="reveal">We present <strong>WorldInteract</strong>, a streaming video generation framework that decomposes cross-material interaction into <em>material-dependent behavior generation</em> and <em>contact response computation</em>. External pushes and contact impulses are expressed through a shared velocity-increment interface, allowing material behaviors learned from interaction-free videos to be reused in interacting scenes. A physics controller predicts contacts and computes velocity increments from estimated masses and restitution coefficients, while a causal generator executes these increments using learned material behaviors. This separation enables cross-material interaction without supervised contact videos spanning diverse material pairings and contact configurations.</p>
+    <p class="reveal">We train the generator on 30k simulated interaction-free videos spanning 22 material classes and introduce <strong>Material-Aware RL</strong>, using verifiable physical rewards to refine material behavior and control execution. WorldInteract substantially outperforms state-of-the-art methods on Physics-IQ and delivers more reliable push control on real-world images.</p>
+  </div>
+</section>
+
+<section class="method" id="method">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">Method</p>
+      <h2>One interface for pushes <em>and</em> contacts</h2>
+      <p class="section-sub">External pushes and contact impulses both change an object's velocity. WorldInteract routes both through the same velocity increment, so the generator only has to learn how each material responds to a velocity change, and the physics controller decides when and how momentum is exchanged.</p>
+    </div>
+
+    <div class="idea reveal">
+      <div class="idea-eq">
+        <div class="eq-label">Velocity-increment interface</div>
+        <div class="eq" data-tex="\Delta\mathbf{v} = \dfrac{\mathbf{J}}{m_o}"></div>
+        <p>A user interaction <span class="tex-inline" data-tex="(t, o, \mathbf{J})"></span> applies impulse <span class="tex-inline" data-tex="\mathbf{J}"></span> to object <span class="tex-inline" data-tex="o"></span> at frame <span class="tex-inline" data-tex="t"></span>. Training uses the simulator's mass; at inference the controller uses a VLM estimate <span class="tex-inline" data-tex="\hat m_o"></span>.</p>
+      </div>
+      <div class="idea-flow" aria-hidden="true">
+        <svg viewBox="0 0 520 250">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="mk"/></marker>
+          </defs>
+          <g class="node n-user"><rect x="10" y="22" width="150" height="64" rx="16"/><text x="85" y="50">User push</text><text x="85" y="70" class="small">impulse J</text></g>
+          <g class="node n-contact"><rect x="10" y="164" width="150" height="64" rx="16"/><text x="85" y="192">Contact</text><text x="85" y="212" class="small">physics controller</text></g>
+          <g class="node n-dv"><rect x="215" y="93" width="110" height="64" rx="32"/><text x="270" y="131" class="big">Δv</text></g>
+          <g class="node n-gen"><rect x="370" y="78" width="140" height="94" rx="18"/><text x="440" y="116">Causal</text><text x="440" y="136">generator</text><text x="440" y="157" class="small">material behavior</text></g>
+          <path d="M160 54 C 190 54, 190 112, 213 116" class="flow" marker-end="url(#ah)"/>
+          <path d="M160 196 C 190 196, 190 138, 213 134" class="flow" marker-end="url(#ah)"/>
+          <path d="M325 125 L 366 125" class="flow" marker-end="url(#ah)"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="stages">
+      <article class="stage reveal" style="--c:var(--rigid)">
+        <div class="stage-num">01</div>
+        <h3>Material behavior learning</h3>
+        <p>Starting from Wan2.2-TI2V-5B, a zero-initialized branch <span class="tex-inline" data-tex="P_u"></span> injects the push control <span class="tex-inline" data-tex="c^u"></span>, whose three channels hold the x, y, z components of <span class="tex-inline" data-tex="\Delta\mathbf{v}"></span>. The DiT learns, with full attention on 49-frame clips, how each material moves after a velocity change.</p>
+        <ul><li>30k interaction-free simulated clips</li><li>Rectified-flow matching</li></ul>
+      </article>
+      <article class="stage reveal" style="--c:var(--elastic)">
+        <div class="stage-num">02</div>
+        <h3>Causal state propagation</h3>
+        <p>Full attention becomes block-causal with a KV cache, so the model generates four-frame chunks while accepting new pushes. Scene memory keeps a positional map <span class="tex-inline" data-tex="c^{pos}"></span> and a tracking map <span class="tex-inline" data-tex="c^{trk}"></span>; a physics map <span class="tex-inline" data-tex="c^{p}"></span> carries velocity increments on objects' recent masks.</p>
+        <ul><li>Depth-Anything-3 + SAM2 memory</li><li>Re-pushes routed through <span class="tex-inline" data-tex="c^{p}"></span></li></ul>
+      </article>
+      <article class="stage reveal" style="--c:var(--fluid)">
+        <div class="stage-num">03</div>
+        <h3>Material-Aware RL</h3>
+        <p>Verifiable physical rewards on generated rollouts score displacement accuracy, agreement with requested <span class="tex-inline" data-tex="\Delta\mathbf{v}"></span>, relative behavior across paired inputs and event timing. Diffusion-DPO with LoRA prefers rollouts that respect physics, including contact scenes from the controller.</p>
+        <ul><li><span class="tex-inline" data-tex="r_{disp},\ r_{\Delta v},\ r_{rel},\ r_{sync}"></span></li><li>Distilled to 4 steps · 8 fps on one H100</li></ul>
+      </article>
+    </div>
+
+    <div class="loop reveal">
+      <div class="loop-copy">
+        <p class="kicker small">Inference</p>
+        <h3>Controller computes, generator executes</h3>
+        <p>For each object the controller queries a VLM for mass <span class="tex-inline" data-tex="\hat m_k"></span> and restitution <span class="tex-inline" data-tex="\hat e_k"></span>, tracks positions from depth and masks, extrapolates over the next chunk and predicts approaching contacts. A frictionless central collision gives both objects' increments, which are written into the physics map:</p>
+        <div class="eq" data-tex="\begin{aligned}\Delta\mathbf{v}_i &amp;= (1+\hat e)\,\frac{\hat m_j}{\hat m_i+\hat m_j}\,v_n\mathbf{n}\\[4pt] \Delta\mathbf{v}_j &amp;= -(1+\hat e)\,\frac{\hat m_i}{\hat m_i+\hat m_j}\,v_n\mathbf{n}\end{aligned}"></div>
+        <p class="muted">Contact chains are handled by re-predicting later contacts after each update, so momentum propagates across several objects.</p>
+      </div>
+      <div class="loop-diagram" aria-hidden="true">
+        <svg viewBox="-10 0 480 360">
+          <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="mk"/></marker></defs>
+          <path d="M230 40 A 150 140 0 0 1 380 180" class="ring" marker-end="url(#ah2)"/>
+          <path d="M380 180 A 150 140 0 0 1 230 320" class="ring" marker-end="url(#ah2)"/>
+          <path d="M230 320 A 150 140 0 0 1 80 180" class="ring" marker-end="url(#ah2)"/>
+          <path d="M80 180 A 150 140 0 0 1 230 40" class="ring" marker-end="url(#ah2)"/>
+          <circle r="6" class="pulse"><animateMotion dur="6s" repeatCount="indefinite" path="M230 40 A 150 140 0 0 1 380 180 A 150 140 0 0 1 230 320 A 150 140 0 0 1 80 180 A 150 140 0 0 1 230 40"/></circle>
+          <g class="lnode" transform="translate(230,40)"><rect x="-92" y="-28" width="184" height="56" rx="16"/><text y="-3">User interaction</text><text y="17" class="small">push on object o</text></g>
+          <g class="lnode accent" transform="translate(372,180)"><rect x="-86" y="-34" width="172" height="68" rx="16"/><text y="-6">Physics controller</text><text y="16" class="small">VLM m̂, ê · contacts → Δv</text></g>
+          <g class="lnode" transform="translate(230,320)"><rect x="-96" y="-34" width="192" height="68" rx="16"/><text y="-6">Causal DiT</text><text y="16" class="small">cᵘ · cᵖ · cᵖᵒˢ · cᵗʳᵏ → chunk</text></g>
+          <g class="lnode" transform="translate(88,180)"><rect x="-84" y="-34" width="168" height="68" rx="16"/><text y="-6">Scene memory</text><text y="16" class="small">depth · SAM2 tracks</text></g>
+          <text x="230" y="186" class="center-label">streaming</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="dataset reveal">
+      <div class="dataset-head">
+        <h3>Interaction-free multi-material data</h3>
+        <p>30k simulated clips spanning 22 material classes, diverse assets and randomized environments. Clips contain pushes, ground contact, friction and rebounds, but no object–object contact: material behavior is learned in isolation and composed at inference.</p>
+      </div>
+      <div class="dataset-grid" id="datasetGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="streaming" id="streaming">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">Streaming interaction</p>
+      <h2>Keep pushing. <em>The world keeps up.</em></h2>
+      <p class="section-sub">Each video is a single streaming rollout. Pushes arrive at different times and often target an object that has already moved; scene memory lets every push land on the object's current position, and the controller resolves the contacts that follow.</p>
+    </div>
+    <div class="player-card reveal">
+      <div class="scene-rail" id="streamRail" role="tablist" aria-label="Streaming scenes"></div>
+      <div class="player" id="streamPlayer">
+        <div class="player-media">
+          <video muted playsinline loop preload="metadata"></video>
+          <svg class="arrow-layer" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="player-bar">
+          <button class="pb-play" aria-label="Pause"><svg viewBox="0 0 24 24"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg></button>
+          <div class="pb-track"><div class="pb-fill"></div><div class="pb-marks"></div></div>
+          <button class="pb-speed" aria-label="Toggle slow motion">1×</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-head reveal">
+      <h3>Against streaming baselines</h3>
+      <p>Same scenes and push schedules for every method. RealWonder simulates reconstructed 3D scenes, FlashMotion follows trajectories, and StreamForce takes time-varying point forces.</p>
+    </div>
+    <div class="player-card reveal">
+      <div class="tabs" id="scTabs" role="tablist" aria-label="Streaming comparison scenes"></div>
+      <div class="player compare-player" id="scPlayer">
+        <div class="player-media grid-media" data-cols="2" data-rows="2">
+          <video muted playsinline loop preload="metadata"></video>
+          <div class="cell-labels"></div>
+        </div>
+        <div class="player-bar">
+          <button class="pb-play" aria-label="Pause"><svg viewBox="0 0 24 24"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg></button>
+          <div class="pb-track"><div class="pb-fill"></div></div>
+          <button class="pb-speed" aria-label="Toggle slow motion">1×</button>
+        </div>
+        <ol class="action-list" id="scActions"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="compare" id="compare">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">Comparisons</p>
+      <h2>Same image, same push, <em>five models</em></h2>
+      <p class="section-sub">Every method receives the same first frame, push point, direction and strength. Baselines tend to barely move the object, break rigid bodies, or add unrelated content; WorldInteract keeps objects intact and resolves the contact the scene implies.</p>
+    </div>
+    <div class="filters reveal" id="cmpFilters" role="tablist" aria-label="Material filter"></div>
+    <div class="player-card cmp-card reveal">
+      <div class="player compare-player" id="cmpPlayer">
+        <div class="player-media grid-media" data-cols="3" data-rows="2">
+          <video muted playsinline loop preload="metadata"></video>
+          <div class="cell-labels"></div>
+          <svg class="arrow-layer input-arrow" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="player-bar">
+          <button class="pb-play" aria-label="Pause"><svg viewBox="0 0 24 24"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg></button>
+          <div class="pb-track"><div class="pb-fill"></div></div>
+          <button class="pb-speed" aria-label="Toggle slow motion">1×</button>
+          <div class="pb-nav"><button class="pb-prev" aria-label="Previous example">‹</button><span class="pb-count"></span><button class="pb-next" aria-label="Next example">›</button></div>
+        </div>
+        <div class="cmp-caption"><span class="tag"></span><p></p></div>
+      </div>
+      <div class="thumb-rail" id="cmpRail"></div>
+    </div>
+  </div>
+</section>
+
+<section class="physics" id="physics">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">Physics awareness</p>
+      <h2>Change one factor. <em>Watch the outcome change.</em></h2>
+      <p class="section-sub">Each row varies a single physical factor while holding the scene and everything else fixed. WorldInteract's response follows the factor; Goal Force, the strongest bidirectional baseline, often produces the same outcome regardless.</p>
+    </div>
+    <div class="tabs pill-tabs reveal" id="phyTabs" role="tablist" aria-label="Physical factor"></div>
+    <div class="player-card reveal">
+      <div class="player compare-player" id="phyPlayer">
+        <div class="phy-head"><h3></h3><p></p></div>
+        <div class="phy-body">
+          <div class="row-labels"></div>
+          <div class="player-media grid-media">
+            <video muted playsinline loop preload="metadata"></video>
+            <div class="cell-labels"></div>
+          </div>
+        </div>
+        <div class="player-bar">
+          <button class="pb-play" aria-label="Pause"><svg viewBox="0 0 24 24"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg></button>
+          <div class="pb-track"><div class="pb-fill"></div></div>
+          <button class="pb-speed" aria-label="Toggle slow motion">1×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wall-section" aria-label="More results">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">More results</p>
+      <h2>Endless interactions</h2>
+    </div>
+  </div>
+  <div class="wall" id="wall"></div>
+</section>
+
+<section class="results" id="results">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">Quantitative results</p>
+      <h2>More physical, <em>more controllable</em></h2>
+    </div>
+    <div class="tables">
+      <div class="table-card reveal">
+        <h3>Physics-IQ <span>solid-mechanics subset · 5 seeds</span></h3>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th rowspan="2">Method</th><th colspan="2">P-IQ ↑</th><th colspan="3">IoU ↑</th></tr><tr><th>Verified</th><th>Original</th><th>ST</th><th>S</th><th>WS</th></tr></thead>
+          <tbody>
+            <tr><td>Wan2.2 (text-guided)</td><td>31.5</td><td>24.6</td><td>0.338</td><td>0.308</td><td>0.264</td></tr>
+            <tr><td>Force Prompting</td><td>34.7</td><td>30.4</td><td>0.095</td><td>0.533</td><td>0.395</td></tr>
+            <tr><td>StreamForce</td><td>30.8</td><td>25.4</td><td>0.071</td><td>0.474</td><td>0.372</td></tr>
+            <tr><td>Goal Force</td><td>48.0</td><td>52.9</td><td>0.280</td><td>0.745</td><td>0.475</td></tr>
+            <tr class="ours"><td>WorldInteract</td><td class="best">63.0</td><td class="best">68.2</td><td class="best">0.701</td><td class="best">0.779</td><td class="best">0.607</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="bars" data-bars='[["Wan2.2","31.5"],["Force Prompting","34.7"],["StreamForce","30.8"],["Goal Force","48.0"],["WorldInteract","63.0"]]' data-max="70" data-label="P-IQ (verified)"></div>
+      </div>
+      <div class="table-card reveal">
+        <h3>Real-world images <span>VLM-judged quality · tracked push control</span></h3>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th rowspan="2">Method</th><th colspan="2">Quality ↑</th><th colspan="2">Push control</th></tr><tr><th>SA</th><th>PC</th><th>Success (%) ↑</th><th>Dir. error (°) ↓</th></tr></thead>
+          <tbody>
+            <tr><td>Wan2.2 (text-guided)</td><td>4.55</td><td>2.93</td><td>30</td><td>36.6</td></tr>
+            <tr><td>Force Prompting</td><td>3.54</td><td>4.15</td><td>53</td><td>16.4</td></tr>
+            <tr><td>StreamForce</td><td>3.69</td><td>4.05</td><td>67</td><td>10.1</td></tr>
+            <tr><td>Goal Force</td><td>4.76</td><td>3.65</td><td>60</td><td>18.9</td></tr>
+            <tr class="ours"><td>WorldInteract</td><td class="best">4.85</td><td class="best">4.30</td><td class="best">90</td><td class="best">5.2</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="bars" data-bars='[["Wan2.2","30"],["Force Prompting","53"],["StreamForce","67"],["Goal Force","60"],["WorldInteract","90"]]' data-max="100" data-label="Push success (%)"></div>
+      </div>
+      <div class="table-card wide reveal">
+        <h3>Ablation <span>each component contributes</span></h3>
+        <div class="table-scroll">
+        <table>
+          <thead><tr><th>Variant</th><th>P-IQ ↑ (verified)</th><th>PC ↑</th><th>Success (%) ↑</th><th>Dir. error (°) ↓</th></tr></thead>
+          <tbody>
+            <tr><td>w/o Stages 2 &amp; 3</td><td>52.4</td><td>3.8</td><td>82</td><td>8.0</td></tr>
+            <tr><td>w/o Stage 3</td><td>61.0</td><td>4.2</td><td>86</td><td>5.4</td></tr>
+            <tr><td>w/o physics controller</td><td>59.0</td><td>4.0</td><td class="best">90</td><td>5.3</td></tr>
+            <tr class="ours"><td>WorldInteract</td><td class="best">63.0</td><td class="best">4.3</td><td class="best">90</td><td class="best">5.2</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="table-note">Causal state propagation matters most: without Stages 2 and 3, P-IQ falls from 63.0 to 52.4 and push success from 90% to 82%. Material-Aware RL adds 2.0 P-IQ points, and the physics controller adds 4.0 P-IQ points while leaving push success unchanged.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="citation" id="citation">
+  <div class="wrap narrow">
+    <div class="section-head reveal">
+      <p class="kicker">Citation</p>
+      <h2>BibTeX</h2>
+    </div>
+    <div class="bib reveal">
+      <button class="copy" id="copyBib"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span></button>
+<pre id="bibtex"><code>@inproceedings{worldinteract2027,
+  title     = {WorldInteract: Controllable Streaming Video Generation
+               for Multi-Material Interactions},
+  author    = {Anonymous Authors},
+  booktitle = {Under review},
+  year      = {2027}
+}</code></pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="20" r="7" class="bm-a"/><rect x="17" y="6" width="11" height="11" rx="3" class="bm-b"/><path d="M5 9 L13 13" class="bm-arrow"/><path d="M10.4 9.6 L13 13 L8.9 13.4" class="bm-arrow"/></svg>
+      <div><strong>WorldInteract</strong><span>Material behavior learned. Contact response computed.</span></div>
+    </div>
+    <a class="to-top" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="assets/js/main.js"></script>
+</body>
+</html>
