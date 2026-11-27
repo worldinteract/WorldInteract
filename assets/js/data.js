@@ -792,11 +792,11 @@ window.SITE = {
    "poster": "assets/videos/stream_compare/xmas.jpg",
    "pushes": 5,
    "actions": [
-    "The pitcher and the mug are pushed at the same time and both slide across the ground, the cocoa inside sloshing. they move apart and do not touch any other object; the other objects stay still.",
-    "The red toy truck is pushed and slides across the ground, keeping its shape. it hits the green gift box, which slides across the ground; the other objects stay still.",
-    "The wooden sled is pushed and slides across the ground, keeping its shape. it hits the plush penguin, which squashes and springs back; the other objects stay still.",
-    "The snow heap is pushed and part of it slides and spreads across the ground. the other objects stay still.",
-    "The mug and the pitcher are pushed at the same time and both slide across the ground, the cocoa inside sloshing. they move toward each other and meet in the middle; the other objects stay still."
+    "The pitcher and the mug are pushed at the same time and both slide across the ground, the cocoa inside sloshing. they move apart.",
+    "The red toy truck is pushed and slides across the ground, keeping its shape. it hits the green gift box, which slides across the ground.",
+    "The wooden sled is pushed and slides across the ground, keeping its shape. it hits the plush penguin, which squashes and springs back.",
+    "The snow heap is pushed and part of it slides and spreads across the ground.",
+    "The mug and the pitcher are pushed at the same time and both slide across the ground, the cocoa inside sloshing. they move toward each other and meet in the middle."
    ],
    "methods": [
     "WorldInteract",
