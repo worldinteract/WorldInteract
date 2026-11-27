@@ -499,3 +499,9 @@ td.best { background: #e7f0ff; color: #1e3a8a; border-radius: 6px; }
 .affils sup { font-size: .7em; font-weight: 700; color: var(--accent); margin-right: 3px; }
 .affils .sep { color: #c3c6c0; margin: 0 8px; }
 @media (max-width: 620px) { .affils .sep { display: none; } .affils .affil { display: block; } .authors { font-size: 16px; } }
+.af-ubc { --af: #0055b7; }
+.af-gt { --af: #9c8240; }
+.af-eth { --af: #007894; }
+.authors sup[class^="af-"] { color: var(--af); font-weight: 700; }
+.affils .affil { color: var(--af); font-weight: 550; }
+.affils .affil sup { color: var(--af); }
