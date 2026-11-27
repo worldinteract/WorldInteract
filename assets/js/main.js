@@ -261,7 +261,7 @@
   }
 
   function setupCompare() {
-    const items = S.compare || []; if (!items.length) return;
+    const items = S.compare || []; if (!items.length || !$("#cmpPlayer")) return;
     const root = $("#cmpPlayer"), rail = $("#cmpRail"), filters = $("#cmpFilters");
     const labels = $(".cell-labels", root), svg = $(".input-arrow", root), cap = $(".cmp-caption", root), count = $(".pb-count", root);
     const player = new Player(root);
@@ -319,7 +319,7 @@
   }
 
   function setupPhysics() {
-    const items = S.physics || []; if (!items.length) return;
+    const items = S.physics || []; if (!items.length || !$("#phyPlayer")) return;
     const root = $("#phyPlayer"), tabs = $("#phyTabs"), labels = $(".cell-labels", root), rows = $(".row-labels", root);
     const media = root.querySelector(".player-media");
     const player = new Player(root);

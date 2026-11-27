@@ -29,8 +29,6 @@
       <a href="#overview">Overview</a>
       <a href="#method">Method</a>
       <a href="#streaming">Streaming</a>
-      <a href="#compare">Comparisons</a>
-      <a href="#physics">Physics</a>
       <a href="#results">Results</a>
       <a href="#citation">Citation</a>
     </nav>
@@ -235,62 +233,6 @@
           <button class="pb-speed" aria-label="Toggle slow motion">1×</button>
         </div>
         <ol class="action-list" id="scActions"></ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="compare" id="compare">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="kicker">Comparisons</p>
-      <h2>Same image, same push, <em>five models</em></h2>
-      <p class="section-sub">Every method receives the same first frame, push point, direction and strength. Baselines tend to barely move the object, break rigid bodies, or add unrelated content; WorldInteract keeps objects intact and resolves the contact the scene implies.</p>
-    </div>
-    <div class="filters reveal" id="cmpFilters" role="tablist" aria-label="Material filter"></div>
-    <div class="player-card cmp-card reveal">
-      <div class="player compare-player" id="cmpPlayer">
-        <div class="player-media grid-media" data-cols="3" data-rows="2">
-          <video muted playsinline loop preload="metadata"></video>
-          <div class="cell-labels"></div>
-          <svg class="arrow-layer input-arrow" preserveAspectRatio="none"></svg>
-        </div>
-        <div class="player-bar">
-          <button class="pb-play" aria-label="Pause"><svg viewBox="0 0 24 24"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg></button>
-          <div class="pb-track"><div class="pb-fill"></div></div>
-          <button class="pb-speed" aria-label="Toggle slow motion">1×</button>
-          <div class="pb-nav"><button class="pb-prev" aria-label="Previous example">‹</button><span class="pb-count"></span><button class="pb-next" aria-label="Next example">›</button></div>
-        </div>
-        <div class="cmp-caption"><span class="tag"></span><p></p></div>
-      </div>
-      <div class="thumb-rail" id="cmpRail"></div>
-    </div>
-  </div>
-</section>
-
-<section class="physics" id="physics">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="kicker">Physics awareness</p>
-      <h2>Change one factor. <em>Watch the outcome change.</em></h2>
-      <p class="section-sub">Each row varies a single physical factor while holding the scene and everything else fixed. WorldInteract's response follows the factor; Goal Force, the strongest bidirectional baseline, often produces the same outcome regardless.</p>
-    </div>
-    <div class="tabs pill-tabs reveal" id="phyTabs" role="tablist" aria-label="Physical factor"></div>
-    <div class="player-card reveal">
-      <div class="player compare-player" id="phyPlayer">
-        <div class="phy-head"><h3></h3><p></p></div>
-        <div class="phy-body">
-          <div class="row-labels"></div>
-          <div class="player-media grid-media">
-            <video muted playsinline loop preload="metadata"></video>
-            <div class="cell-labels"></div>
-          </div>
-        </div>
-        <div class="player-bar">
-          <button class="pb-play" aria-label="Pause"><svg viewBox="0 0 24 24"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg></button>
-          <div class="pb-track"><div class="pb-fill"></div></div>
-          <button class="pb-speed" aria-label="Toggle slow motion">1×</button>
-        </div>
       </div>
     </div>
   </div>
