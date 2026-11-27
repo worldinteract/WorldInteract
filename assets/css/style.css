@@ -476,3 +476,12 @@ td.best { background: #e7f0ff; color: #1e3a8a; border-radius: 6px; }
 .a-dvl.i { fill: #23977d; }
 .arch text[text-anchor="start"] { text-anchor: start; }
 .arch text[text-anchor="end"] { text-anchor: end; }
+.a-rw { stroke: none; }
+.a-rw.r1 { fill: #ffd25a; }
+.a-rw.r2 { fill: #48d1e6; }
+.a-rw.r3 { fill: #ffb0b8; }
+.a-rw.r4 { fill: #5ccf7a; }
+.a-rwt { font-size: 12.5px; font-weight: 650; fill: var(--ink); font-family: var(--serif); font-style: italic; }
+.a-ctrls { font-size: 12px; font-weight: 600; fill: #6b3a63; font-family: var(--font); }
+.arch text[text-anchor="middle"] { text-anchor: middle; }
+.arch-train { grid-template-columns: 366fr 540fr 396fr; }
