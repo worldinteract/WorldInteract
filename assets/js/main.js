@@ -248,8 +248,8 @@
       const it = items[i];
       $$(".tab", tabs).forEach((t, k) => t.setAttribute("aria-selected", k === i));
       setLabels(labels, it.methods, 2, 2, ["ours"]);
-      list.innerHTML = "";
-      it.actions.forEach(a => list.appendChild(el("li", {}, a.replace(/(^|[.;]\s+)([a-z])/g, (m, p, c) => p + c.toUpperCase()).replace(/;\s+([A-Z])/g, (m, c) => "; " + c.toLowerCase()))));
+      if (list) list.innerHTML = "";
+      if (list) it.actions.forEach(a => list.appendChild(el("li", {}, a.replace(/(^|[.;]\s+)([a-z])/g, (m, p, c) => p + c.toUpperCase()).replace(/;\s+([A-Z])/g, (m, c) => "; " + c.toLowerCase()))));
       player.load(it.src, it.poster, 16);
     };
     items.forEach((it, i) => {
