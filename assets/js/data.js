@@ -1,25 +1,25 @@
 window.SITE = {
  "hero": {
-  "src": "assets/videos/teaser.mp4",
-  "poster": "assets/videos/teaser.jpg",
+  "src": "assets/videos/teaser.mp4?v=3be43db6",
+  "poster": "assets/videos/teaser.jpg?v=ab2b689f",
   "fps": 16.0,
   "frames": 99,
   "segments": [
    {
-    "start": 0,
-    "end": 15
+    "start": 24,
+    "end": 39
    },
    {
-    "start": 15,
-    "end": 30
+    "start": 39,
+    "end": 54
    },
    {
-    "start": 30,
-    "end": 49
+    "start": 54,
+    "end": 73
    },
    {
-    "start": 49,
-    "end": 74
+    "start": 73,
+    "end": 98
    }
   ]
  },
