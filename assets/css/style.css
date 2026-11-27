@@ -485,3 +485,8 @@ td.best { background: #e7f0ff; color: #1e3a8a; border-radius: 6px; }
 .a-ctrls { font-size: 12px; font-weight: 600; fill: #6b3a63; font-family: var(--font); }
 .arch text[text-anchor="middle"] { text-anchor: middle; }
 .arch-train { grid-template-columns: 366fr 540fr 396fr; }
+.authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; max-width: 900px; margin: 26px auto 0; font-size: 17px; font-weight: 600; line-height: 1.5; }
+.authors .author { white-space: nowrap; }
+.authors sup, .affils sup { font-size: .68em; font-weight: 600; color: var(--accent); margin-left: 1px; }
+.affils { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin: 10px auto 0; color: var(--muted); font-size: 15px; }
+.affils sup { margin-right: 2px; margin-left: 0; }
