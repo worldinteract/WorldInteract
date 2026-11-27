@@ -556,7 +556,7 @@ window.SITE = {
    "actions": [
     "The light brown wooden block is pushed and slides across the ground, keeping its shape. it hits the off-white throw pillow, which squashes and springs back; the green and brown potted plant stays still.",
     "The green and brown potted plant is pushed and slides across the ground, keeping its shape. it hits the off-white throw pillow, which squashes and springs back; the light brown wooden block stays still.",
-    "The light brown wooden block is pushed and slides across the ground, keeping its shape. it does not touch any other object; the other 2 objects stay still.",
+    "The light brown wooden block is pushed and slides across the ground, keeping its shape.",
     "The light brown wooden block is pushed and slides across the ground, keeping its shape. it hits the green and brown potted plant, which slides across the ground; the off-white throw pillow stays still."
    ],
    "methods": [
@@ -575,7 +575,7 @@ window.SITE = {
    "actions": [
     "The grey rock is pushed and slides across the ground, keeping its shape. it hits the blue foam cushion, which squashes and springs back; the silver watering can stays still.",
     "The silver watering can is pushed and slides across the ground, keeping its shape. it hits the blue foam cushion, which squashes and springs back; the grey rock stays still.",
-    "The grey rock is pushed and slides across the ground, keeping its shape. it does not touch any other object; the other 2 objects stay still.",
+    "The grey rock is pushed and slides across the ground, keeping its shape.",
     "The grey rock is pushed and slides across the ground, keeping its shape. it hits the silver watering can, which slides across the ground; the blue foam cushion stays still."
    ],
    "methods": [
@@ -593,10 +593,10 @@ window.SITE = {
    "pushes": 5,
    "actions": [
     "The white mug is pushed and slides across the ground, keeping its shape. it hits the yellow cushion, which squashes and springs back.",
-    "The white mug is pushed and slides across the ground, keeping its shape. it does not touch any other object; the yellow cushion stays still.",
+    "The white mug is pushed and slides across the ground, keeping its shape.",
     "The white mug is pushed and slides across the ground, keeping its shape. it hits the yellow cushion, which squashes and springs back.",
-    "The white mug is pushed and slides across the ground, keeping its shape. it does not touch any other object; the yellow cushion stays still.",
-    "The white mug is pushed and slides across the ground, keeping its shape. it does not touch any other object; the yellow cushion stays still."
+    "The white mug is pushed and slides across the ground, keeping its shape.",
+    "The white mug is pushed and slides across the ground, keeping its shape."
    ],
    "methods": [
     "WorldInteract",
@@ -614,7 +614,7 @@ window.SITE = {
    "actions": [
     "The blue storage box is pushed and slides across the ground, keeping its shape. it hits the pink foam cube, which squashes and springs back; the yellow and red toy truck stays still.",
     "The yellow and red toy truck is pushed and slides across the ground, keeping its shape. it hits the pink foam cube, which squashes and springs back; the blue storage box stays still.",
-    "The blue storage box is pushed and slides across the ground, keeping its shape. it does not touch any other object; the other 2 objects stay still."
+    "The blue storage box is pushed and slides across the ground, keeping its shape."
    ],
    "methods": [
     "WorldInteract",
@@ -646,7 +646,7 @@ window.SITE = {
    "actions": [
     "The light brown crate is pushed and slides across the ground, keeping its shape. it hits the purple meditation cushion, which squashes and springs back; the light brown yoga block stays still.",
     "The light brown yoga block is pushed and slides across the ground, keeping its shape. it hits the purple meditation cushion, which squashes and springs back; the light brown crate stays still.",
-    "The light brown crate is pushed and slides across the ground, keeping its shape. it does not touch any other object; the other 2 objects stay still."
+    "The light brown crate is pushed and slides across the ground, keeping its shape."
    ],
    "methods": [
     "WorldInteract",
@@ -663,9 +663,9 @@ window.SITE = {
    "pushes": 4,
    "actions": [
     "The cream tissue box is pushed and slides across the ground, keeping its shape. it hits the pink pillow, which squashes and springs back.",
-    "The cream tissue box is pushed and slides across the ground, keeping its shape. it does not touch any other object; the pink pillow stays still.",
+    "The cream tissue box is pushed and slides across the ground, keeping its shape.",
     "The cream tissue box is pushed and slides across the ground, keeping its shape. it hits the pink pillow, which squashes and springs back.",
-    "The cream tissue box is pushed and slides across the ground, keeping its shape. it does not touch any other object; the pink pillow stays still."
+    "The cream tissue box is pushed and slides across the ground, keeping its shape."
    ],
    "methods": [
     "WorldInteract",
@@ -681,11 +681,11 @@ window.SITE = {
    "poster": "assets/videos/stream_compare/kitchen.jpg",
    "pushes": 5,
    "actions": [
-    "The red apple is pushed and slides across the ground, keeping its shape. it hits the white mug, which slides across the ground; the other 3 objects stay still.",
-    "The red pot is pushed and slides across the ground, keeping its shape. it does not touch any other object; the other 4 objects stay still.",
-    "The copper saucepan is pushed and slides across the ground, keeping its shape. it does not touch any other object; the other 4 objects stay still.",
-    "The flour heap is pushed and part of it slides and spreads across the ground. the other 4 objects stay still.",
-    "The white mug is pushed and slides across the ground, keeping its shape. it hits the red apple, which slides across the ground; the other 3 objects stay still."
+    "The red apple is pushed and slides across the ground, keeping its shape. it hits the white mug, which slides across the ground.",
+    "The red pot is pushed and slides across the ground, keeping its shape.",
+    "The copper saucepan is pushed and slides across the ground, keeping its shape.",
+    "The flour heap is pushed and part of it slides and spreads across the ground.",
+    "The white mug is pushed and slides across the ground, keeping its shape. it hits the red apple, which slides across the ground."
    ],
    "methods": [
     "WorldInteract",
@@ -702,8 +702,8 @@ window.SITE = {
    "pushes": 4,
    "actions": [
     "The light wooden cube is pushed and slides across the ground, keeping its shape. it hits the red bean bag, which squashes and springs back.",
-    "The light wooden cube is pushed and slides across the ground, keeping its shape. it does not touch any other object; the bean bag stays still.",
-    "The light wooden cube is pushed and slides across the ground, keeping its shape. it does not touch any other object; the bean bag stays still.",
+    "The light wooden cube is pushed and slides across the ground, keeping its shape.",
+    "The light wooden cube is pushed and slides across the ground, keeping its shape.",
     "The light wooden cube is pushed and slides across the ground, keeping its shape. it hits the red bean bag, which squashes and springs back."
    ],
    "methods": [
@@ -720,10 +720,10 @@ window.SITE = {
    "poster": "assets/videos/stream_compare/playroom.jpg",
    "pushes": 4,
    "actions": [
-    "The blue block is pushed and slides across the ground, keeping its shape. it does not touch any other object; the other 4 objects stay still.",
-    "The pitcher is pushed and slides across the ground, the water inside sloshing. the other 4 objects stay still.",
-    "The toy truck is pushed and slides across the ground, keeping its shape. it hits the yellow rubber duck, which slides across the ground; the other 3 objects stay still.",
-    "The sand heap is pushed and part of it slides and spreads across the ground. the other 4 objects stay still."
+    "The blue block is pushed and slides across the ground, keeping its shape.",
+    "The pitcher is pushed and slides across the ground, the water inside sloshing.",
+    "The toy truck is pushed and slides across the ground, keeping its shape. it hits the yellow rubber duck, which slides across the ground.",
+    "The sand heap is pushed and part of it slides and spreads across the ground."
    ],
    "methods": [
     "WorldInteract",
@@ -741,7 +741,7 @@ window.SITE = {
    "actions": [
     "One of the 2 clear and blue food containers is pushed and slides across the ground, keeping its shape. it hits one of the 2 clear and blue food containers, which slides across the ground.",
     "One of the 2 clear and blue food containers is pushed and slides across the ground, keeping its shape. it hits one of the 2 clear and blue food containers, which slides across the ground.",
-    "One of the 2 clear and blue food containers is pushed and slides across the ground, keeping its shape. it does not touch any other object; one of the 2 clear and blue food containers stays still."
+    "One of the 2 clear and blue food containers is pushed and slides across the ground, keeping its shape."
    ],
    "methods": [
     "WorldInteract",
@@ -771,12 +771,12 @@ window.SITE = {
    "poster": "assets/videos/stream_compare/snowyard.jpg",
    "pushes": 6,
    "actions": [
-    "The green with a red ribbon gift box is pushed and slides across the ground, keeping its shape. it does not touch any other object; the other 3 objects stay still.",
-    "The brown wood with red runners sled is pushed and slides across the ground, keeping its shape. it does not touch any other object; the other 3 objects stay still.",
-    "The white snowman is pushed and slides across the ground, keeping its shape. it does not touch any other object; the other 3 objects stay still.",
-    "The red toy truck is pushed and rolls across the ground, keeping its shape. it does not touch any other object; the other 3 objects stay still.",
-    "The brown wood with red runners sled is pushed and slides across the ground, keeping its shape. it does not touch any other object; the other 3 objects stay still.",
-    "The red toy truck is pushed and rolls across the ground, keeping its shape. it does not touch any other object; the other 3 objects stay still."
+    "The green with a red ribbon gift box is pushed and slides across the ground, keeping its shape.",
+    "The brown wood with red runners sled is pushed and slides across the ground, keeping its shape.",
+    "The white snowman is pushed and slides across the ground, keeping its shape.",
+    "The red toy truck is pushed and rolls across the ground, keeping its shape.",
+    "The brown wood with red runners sled is pushed and slides across the ground, keeping its shape.",
+    "The red toy truck is pushed and rolls across the ground, keeping its shape."
    ],
    "methods": [
     "WorldInteract",
@@ -1046,7 +1046,7 @@ window.SITE = {
    "title": "Glass cup of water \u00b7 Outdoor garden",
    "cat": "fluid",
    "group": "Wide real-world scenes",
-   "action": "The cup is pushed and slides across the ground, the water inside sloshing. The other 2 objects stay still.",
+   "action": "The cup is pushed and slides across the ground, the water inside sloshing.",
    "objects": "a rigid, holding liquid, glossy clear glass cup filled with water and 2 other objects",
    "push": {
     "x": 538,
@@ -1072,7 +1072,7 @@ window.SITE = {
    "title": "Glass bowl of water \u00b7 Dining room",
    "cat": "fluid",
    "group": "Wide real-world scenes",
-   "action": "The bowl is pushed and slides across the ground, the water inside sloshing. The other 2 objects stay still.",
+   "action": "The bowl is pushed and slides across the ground, the water inside sloshing.",
    "objects": "a rigid, holding liquid, glossy clear glass bowl filled with water and 2 other objects",
    "push": {
     "x": 567,
@@ -1098,7 +1098,7 @@ window.SITE = {
    "title": "Glass cup of water \u00b7 Modern kitchen",
    "cat": "fluid",
    "group": "Wide real-world scenes",
-   "action": "The cup is pushed and slides across the ground, the water inside sloshing. The other 2 objects stay still.",
+   "action": "The cup is pushed and slides across the ground, the water inside sloshing.",
    "objects": "a rigid, holding liquid, glossy clear glass cup filled with water and 2 other objects",
    "push": {
     "x": 282,
@@ -1124,7 +1124,7 @@ window.SITE = {
    "title": "Glass vase of water \u00b7 Entryway",
    "cat": "fluid",
    "group": "Wide real-world scenes",
-   "action": "The vase is pushed and slides across the ground, the water inside sloshing. The other 2 objects stay still.",
+   "action": "The vase is pushed and slides across the ground, the water inside sloshing.",
    "objects": "a rigid, holding liquid, glossy clear glass vase filled with water and 2 other objects",
    "push": {
     "x": 272,
@@ -1150,7 +1150,7 @@ window.SITE = {
    "title": "Beige sand heap \u00b7 Outdoor garden patio",
    "cat": "sand",
    "group": "Wide real-world scenes",
-   "action": "The sand heap is pushed and part of it slides and spreads across the ground. The other 2 objects stay still.",
+   "action": "The sand heap is pushed and part of it slides and spreads across the ground.",
    "objects": "a loose and granular, beige sand heap and 2 other objects",
    "push": {
     "x": 587,
@@ -1176,7 +1176,7 @@ window.SITE = {
    "title": "Brown sand heap \u00b7 Residential driveway",
    "cat": "sand",
    "group": "Wide real-world scenes",
-   "action": "The sand heap is pushed and part of it slides and spreads across the ground. The other 2 objects stay still.",
+   "action": "The sand heap is pushed and part of it slides and spreads across the ground.",
    "objects": "a loose and granular, brown sand heap and 2 other objects",
    "push": {
     "x": 244,
@@ -1202,7 +1202,7 @@ window.SITE = {
    "title": "Black sand heap \u00b7 Wooden deck by a lake",
    "cat": "sand",
    "group": "Wide real-world scenes",
-   "action": "The sand heap is pushed and part of it slides and spreads across the ground. The other 2 objects stay still.",
+   "action": "The sand heap is pushed and part of it slides and spreads across the ground.",
    "objects": "a loose and granular, black sand heap and 2 other objects",
    "push": {
     "x": 582,
@@ -1228,7 +1228,7 @@ window.SITE = {
    "title": "White sand heap \u00b7 Child's playroom",
    "cat": "sand",
    "group": "Wide real-world scenes",
-   "action": "The sand heap is pushed and part of it slides and spreads across the ground. The other 2 objects stay still.",
+   "action": "The sand heap is pushed and part of it slides and spreads across the ground.",
    "objects": "a loose and granular, white sand heap and 2 other objects",
    "push": {
     "x": 578,
@@ -1254,7 +1254,7 @@ window.SITE = {
    "title": "Light brown sand heap \u00b7 Garage",
    "cat": "sand",
    "group": "Wide real-world scenes",
-   "action": "The sand heap is pushed and part of it slides and spreads across the ground. The other 2 objects stay still.",
+   "action": "The sand heap is pushed and part of it slides and spreads across the ground.",
    "objects": "a loose and granular, light brown sand heap and 2 other objects",
    "push": {
     "x": 221,
@@ -1280,7 +1280,7 @@ window.SITE = {
    "title": "Light brown sand heap \u00b7 Living room",
    "cat": "sand",
    "group": "Wide real-world scenes",
-   "action": "The sand heap is pushed and part of it slides and spreads across the ground. The other 2 objects stay still.",
+   "action": "The sand heap is pushed and part of it slides and spreads across the ground.",
    "objects": "a loose and granular, light brown sand heap and 2 other objects",
    "push": {
     "x": 220,
@@ -1306,7 +1306,7 @@ window.SITE = {
    "title": "Reddish-brown sand heap \u00b7 Outdoor tiled patio",
    "cat": "sand",
    "group": "Wide real-world scenes",
-   "action": "The sand heap is pushed and part of it slides and spreads across the ground. The other 2 objects stay still.",
+   "action": "The sand heap is pushed and part of it slides and spreads across the ground.",
    "objects": "a loose and granular, reddish-brown sand heap and 2 other objects",
    "push": {
     "x": 190,
@@ -1618,7 +1618,7 @@ window.SITE = {
    "title": "Plastic cup of water \u00b7 Indoor living room",
    "cat": "fluid",
    "group": "Granular & fluid",
-   "action": "The cup is pushed and slides across the ground, the water inside sloshing. The other 2 objects stay still.",
+   "action": "The cup is pushed and slides across the ground, the water inside sloshing.",
    "objects": "a rigid, holding liquid, glossy blue plastic cup filled with water and 2 other objects",
    "push": {
     "x": 296,
