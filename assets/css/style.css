@@ -490,3 +490,12 @@ td.best { background: #e7f0ff; color: #1e3a8a; border-radius: 6px; }
 .authors sup, .affils sup { font-size: .68em; font-weight: 600; color: var(--accent); margin-left: 1px; }
 .affils { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin: 10px auto 0; color: var(--muted); font-size: 15px; }
 .affils sup { margin-right: 2px; margin-left: 0; }
+.authors { display: block; text-align: center; max-width: 880px; margin: 26px auto 0; font-size: 17.5px; font-weight: 550; line-height: 1.85; color: var(--ink-2); }
+.authors .author { white-space: nowrap; color: var(--ink); font-weight: 600; transition: color .2s; }
+.authors .author:hover { color: var(--accent); }
+.authors sup { font-size: .62em; font-weight: 700; color: var(--accent); margin-left: 2px; vertical-align: super; }
+.affils { display: block; text-align: center; margin: 10px auto 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.affils .affil { white-space: nowrap; }
+.affils sup { font-size: .7em; font-weight: 700; color: var(--accent); margin-right: 3px; }
+.affils .sep { color: #c3c6c0; margin: 0 8px; }
+@media (max-width: 620px) { .affils .sep { display: none; } .affils .affil { display: block; } .authors { font-size: 16px; } }
