@@ -348,6 +348,21 @@
     pick(0);
   }
 
+  function setupMethodDemos() {
+    $$(".demo-media").forEach((box) => {
+      const v = $("video", box); v.muted = true; visibility.observe(v);
+      const svg = $(".arrow-layer", box); if (!svg || !box.dataset.push) return;
+      const p = JSON.parse(box.dataset.push);
+      const tick = () => {
+        const f = v.currentTime * 16;
+        const frac = Math.min(1, f / 6), alpha = f < 12 ? 1 : Math.max(0, 1 - (f - 12) / 6);
+        drawArrow(svg, p.x, p.y, p.angle, 90, frac, alpha, 1.4, "m");
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
   function setupWall() {
     const w = $("#wall"), clips = S.wall || []; if (!w || !clips.length) return;
     const per = Math.min(8, Math.ceil(clips.length / 2));
@@ -443,10 +458,11 @@
     setupStreamCompare();
     setupCompare();
     setupPhysics();
+    setupMethodDemos();
     setupWall();
     setupBars();
     setupReveal();
     setupBib();
-    renderTex();
+    if ($$('[data-tex]').length) renderTex();
   });
 })();

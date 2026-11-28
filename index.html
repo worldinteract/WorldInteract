@@ -13,8 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=698feb65">
+<link rel="stylesheet" href="assets/css/style.css?v=5ead8cae">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="am" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b4048"/></marker><marker id="amo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ff5b2e"/></marker></defs></svg>
@@ -114,76 +113,41 @@
     <div class="section-head reveal">
       <p class="kicker">Method</p>
       <h2>One interface for pushes <em>and</em> contacts</h2>
-      <p class="section-sub">External pushes and contact impulses both change an object's velocity. WorldInteract routes both through the same velocity increment, so the generator only has to learn how each material responds to a velocity change, and the physics controller decides when and how momentum is exchanged.</p>
+      <p class="section-sub">Pushes and contact impulses both change an object's velocity. A causal video generator learns how each material responds to a velocity change from interaction-free videos, and a physics controller decides when and how momentum is exchanged between objects.</p>
     </div>
 
+    <figure class="pipeline reveal">
+      <a class="pipeline-zoom" href="assets/img/pipeline_full.jpg" target="_blank" rel="noopener" aria-label="Open the full-resolution pipeline figure">
+        <picture>
+          <source srcset="assets/img/pipeline.webp 2600w, assets/img/pipeline_full.webp 5000w" sizes="(max-width: 1240px) 100vw, 1200px" type="image/webp">
+          <img src="assets/img/pipeline.jpg" width="2600" height="999" alt="WorldInteract pipeline. (a) Training: Stage 1 material behavior learning, Stage 2 causal state propagation with scene memory and a physics map, Stage 3 Material-Aware RL. (b) Inference: the physics controller turns user pushes and predicted contacts into velocity increments that the causal DiT executes." loading="lazy" decoding="async">
+        </picture>
+        <span class="zoom-hint"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>Full resolution</span>
+      </a>
+      <figcaption><b>(a) Training.</b> Stage 1 learns material behavior from interaction-free videos; Stage 2 adds causal generation with scene memory and a physics map; Stage 3 refines rollouts with Material-Aware RL. <b>(b) Inference.</b> The physics controller predicts contacts and computes velocity increments that the causal generator executes.</figcaption>
+    </figure>
 
-    <div class="idea reveal">
-      <div class="idea-eq">
-        <div class="eq-label">Velocity-increment interface</div>
-        <div class="eq" data-tex="\Delta\mathbf{v} = \dfrac{\mathbf{J}}{m_o}"></div>
-        <p>A user interaction <span class="tex-inline" data-tex="(t, o, \mathbf{J})"></span> applies impulse <span class="tex-inline" data-tex="\mathbf{J}"></span> to object <span class="tex-inline" data-tex="o"></span> at frame <span class="tex-inline" data-tex="t"></span>. Training uses the simulator's mass; at inference the controller uses a VLM estimate <span class="tex-inline" data-tex="\hat m_o"></span>.</p>
-      </div>
-      <div class="idea-flow" aria-hidden="true">
-        <svg viewBox="0 0 520 250">
-          <defs>
-            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="mk"/></marker>
-          </defs>
-          <g class="node n-user"><rect x="10" y="22" width="150" height="64" rx="16"/><text x="85" y="50">User push</text><text x="85" y="70" class="small">impulse J</text></g>
-          <g class="node n-contact"><rect x="10" y="164" width="150" height="64" rx="16"/><text x="85" y="192">Contact</text><text x="85" y="212" class="small">physics controller</text></g>
-          <g class="node n-dv"><rect x="215" y="93" width="110" height="64" rx="32"/><text x="270" y="131" class="big">Δv</text></g>
-          <g class="node n-gen"><rect x="370" y="78" width="140" height="94" rx="18"/><text x="440" y="116">Causal</text><text x="440" y="136">generator</text><text x="440" y="157" class="small">material behavior</text></g>
-          <path d="M160 54 C 190 54, 190 112, 213 116" class="flow" marker-end="url(#ah)"/>
-          <path d="M160 196 C 190 196, 190 138, 213 134" class="flow" marker-end="url(#ah)"/>
-          <path d="M325 125 L 366 125" class="flow" marker-end="url(#ah)"/>
-        </svg>
-      </div>
-    </div>
-
-    <div class="stages">
-      <article class="stage reveal" style="--c:var(--rigid)">
-        <div class="stage-num">01</div>
-        <h3>Material behavior learning</h3>
-        <p>Starting from Wan2.2-TI2V-5B, a zero-initialized branch <span class="tex-inline" data-tex="P_u"></span> injects the push control <span class="tex-inline" data-tex="c^u"></span>, whose three channels hold the x, y, z components of <span class="tex-inline" data-tex="\Delta\mathbf{v}"></span>. The DiT learns, with full attention on 49-frame clips, how each material moves after a velocity change.</p>
-        <ul><li>30k interaction-free simulated clips</li><li>Rectified-flow matching</li></ul>
-      </article>
-      <article class="stage reveal" style="--c:var(--elastic)">
-        <div class="stage-num">02</div>
-        <h3>Causal state propagation</h3>
-        <p>Full attention becomes block-causal with a KV cache, so the model generates four-frame chunks while accepting new pushes. Scene memory keeps a positional map <span class="tex-inline" data-tex="c^{pos}"></span> and a tracking map <span class="tex-inline" data-tex="c^{trk}"></span>; a physics map <span class="tex-inline" data-tex="c^{p}"></span> carries velocity increments on objects' recent masks.</p>
-        <ul><li>Depth-Anything-3 + SAM2 memory</li><li>Re-pushes routed through <span class="tex-inline" data-tex="c^{p}"></span></li></ul>
-      </article>
-      <article class="stage reveal" style="--c:var(--fluid)">
-        <div class="stage-num">03</div>
-        <h3>Material-Aware RL</h3>
-        <p>Verifiable physical rewards on generated rollouts score displacement accuracy, agreement with requested <span class="tex-inline" data-tex="\Delta\mathbf{v}"></span>, relative behavior across paired inputs and event timing. Diffusion-DPO with LoRA prefers rollouts that respect physics, including contact scenes from the controller.</p>
-        <ul><li><span class="tex-inline" data-tex="r_{disp},\ r_{\Delta v},\ r_{rel},\ r_{sync}"></span></li><li>Distilled to a 4-step causal student</li></ul>
-      </article>
-    </div>
-
-    <div class="loop reveal">
-      <div class="loop-copy">
-        <p class="kicker small">Inference</p>
-        <h3>Controller computes, generator executes</h3>
-        <p>For each object the controller queries a VLM for mass <span class="tex-inline" data-tex="\hat m_k"></span> and restitution <span class="tex-inline" data-tex="\hat e_k"></span>, tracks positions from depth and masks, extrapolates over the next chunk and predicts approaching contacts. A frictionless central collision gives both objects' increments, which are written into the physics map:</p>
-        <div class="eq" data-tex="\begin{aligned}\Delta\mathbf{v}_i &amp;= (1+\hat e)\,\frac{\hat m_j}{\hat m_i+\hat m_j}\,v_n\mathbf{n}\\[4pt] \Delta\mathbf{v}_j &amp;= -(1+\hat e)\,\frac{\hat m_i}{\hat m_i+\hat m_j}\,v_n\mathbf{n}\end{aligned}"></div>
-        <p class="muted">Contact chains are handled by re-predicting later contacts after each update, so momentum propagates across several objects.</p>
-      </div>
-      <div class="loop-diagram" aria-hidden="true">
-        <svg viewBox="-10 0 480 360">
-          <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="mk"/></marker></defs>
-          <path d="M230 40 A 150 140 0 0 1 380 180" class="ring" marker-end="url(#ah2)"/>
-          <path d="M380 180 A 150 140 0 0 1 230 320" class="ring" marker-end="url(#ah2)"/>
-          <path d="M230 320 A 150 140 0 0 1 80 180" class="ring" marker-end="url(#ah2)"/>
-          <path d="M80 180 A 150 140 0 0 1 230 40" class="ring" marker-end="url(#ah2)"/>
-          <circle r="6" class="pulse"><animateMotion dur="6s" repeatCount="indefinite" path="M230 40 A 150 140 0 0 1 380 180 A 150 140 0 0 1 230 320 A 150 140 0 0 1 80 180 A 150 140 0 0 1 230 40"/></circle>
-          <g class="lnode" transform="translate(230,40)"><rect x="-92" y="-28" width="184" height="56" rx="16"/><text y="-3">User interaction</text><text y="17" class="small">push on object o</text></g>
-          <g class="lnode accent" transform="translate(372,180)"><rect x="-86" y="-34" width="172" height="68" rx="16"/><text y="-6">Physics controller</text><text y="16" class="small">VLM m̂, ê · contacts → Δv</text></g>
-          <g class="lnode" transform="translate(230,320)"><rect x="-96" y="-34" width="192" height="68" rx="16"/><text y="-6">Causal DiT</text><text y="16" class="small">cᵘ · cᵖ · cᵖᵒˢ · cᵗʳᵏ → chunk</text></g>
-          <g class="lnode" transform="translate(88,180)"><rect x="-84" y="-34" width="168" height="68" rx="16"/><text y="-6">Scene memory</text><text y="16" class="small">depth · SAM2 tracks</text></g>
-          <text x="230" y="186" class="center-label">streaming</text>
-        </svg>
-      </div>
+    <div class="demo-cards">
+      <figure class="demo-card reveal" style="--c:var(--fluid)">
+        <div class="demo-media" data-push='{"x":538,"y":260,"angle":206.7}'>
+          <video muted playsinline loop preload="none" poster="assets/videos/method/push.jpg" data-src="assets/videos/method/push.mp4"></video>
+          <svg class="arrow-layer" viewBox="0 0 832 480" preserveAspectRatio="none"></svg>
+        </div>
+        <figcaption><span class="demo-num">1</span><div><b>Push → material response</b><span>A push becomes a velocity increment; the generator decides how the material moves. Here the water sloshes inside the jug.</span></div></figcaption>
+      </figure>
+      <figure class="demo-card reveal" style="--c:var(--elastic)">
+        <div class="demo-media" data-push='{"x":218,"y":324,"angle":6.8}'>
+          <video muted playsinline loop preload="none" poster="assets/videos/method/contact.jpg" data-src="assets/videos/method/contact.mp4"></video>
+          <svg class="arrow-layer" viewBox="0 0 832 480" preserveAspectRatio="none"></svg>
+        </div>
+        <figcaption><span class="demo-num">2</span><div><b>Contacts from the physics controller</b><span>Only the block is pushed. The controller predicts its contact with the teddy and hands the bear its own increment.</span></div></figcaption>
+      </figure>
+      <figure class="demo-card reveal" style="--c:var(--rigid)">
+        <div class="demo-media">
+          <video muted playsinline loop preload="none" poster="assets/videos/method/stream.jpg" data-src="assets/videos/method/stream.mp4"></video>
+        </div>
+        <figcaption><span class="demo-num">3</span><div><b>Streaming with scene memory</b><span>New pushes arrive while the video streams, each landing on the object's current position.</span></div></figcaption>
+      </figure>
     </div>
 
     <div class="dataset reveal">
@@ -337,7 +301,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/js/data.js?v=c73f4614"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="assets/js/main.js?v=09bd6254"></script>
+<script defer src="assets/js/main.js?v=8c11e478"></script>
 </body>
 </html>
