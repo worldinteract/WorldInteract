@@ -139,34 +139,6 @@
       </div>
     </div>
 
-    <div class="modules">
-      <article class="module reveal" style="--c:var(--rigid)">
-        <h3>Velocity-increment interface</h3>
-        <div class="module-media" data-cols="2">
-          <video muted playsinline loop preload="none" poster="assets/videos/modules/interface.jpg" data-src="assets/videos/modules/interface.mp4"></video>
-          <div class="module-labels"><span><b>Video</b></span><span><b>Push control <i>c</i><sup>u</sup></b></span></div>
-        </div>
-        <p>A push becomes a velocity increment Δ<i>v</i> painted on the object's mask. The generator learns, from interaction-free videos, how each material responds to it.</p>
-      </article>
-      <article class="module reveal" style="--c:var(--sand)">
-        <h3>Scene memory</h3>
-        <div class="module-media" data-cols="3">
-          <video muted playsinline loop preload="none" poster="assets/videos/modules/memory.jpg" data-src="assets/videos/modules/memory.mp4"></video>
-          <div class="module-labels"><span><b>Video</b></span><span><b>Tracking <i>c</i><sup>trk</sup></b></span><span><b>Positional <i>c</i><sup>pos</sup></b></span></div>
-        </div>
-        <p>Tracking and 3D positional maps are updated from every generated chunk, so object identity and location persist while the video streams.</p>
-      </article>
-      <article class="module reveal" style="--c:var(--elastic)">
-        <h3>Physics map</h3>
-        <div class="module-media" data-cols="2">
-          <video muted playsinline loop preload="none" poster="assets/videos/modules/physics.jpg" data-src="assets/videos/modules/physics.mp4"></video>
-          <div class="module-labels"><span><b>Video</b></span><span><b>Physics map <i>c</i><sup>p</sup></b></span></div>
-        </div>
-        <p>Velocity increments for later pushes and predicted contacts are written on objects' recent masks, which lets the physics controller drive the generator mid-stream.</p>
-      </article>
-    </div>
-    <p class="module-note">Impulse maps are held briefly and brightened for visibility.</p>
-
     <div class="dataset reveal">
       <div class="dataset-head">
         <h3>Interaction-free multi-material data</h3>
