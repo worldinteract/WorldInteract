@@ -525,3 +525,7 @@ td.best { background: #e7f0ff; color: #1e3a8a; border-radius: 6px; }
 .demo-card figcaption span:not(.demo-num) { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
 @media (max-width: 960px) { .demo-cards { grid-template-columns: 1fr; max-width: 620px; margin-left: auto; margin-right: auto; } }
 @media (max-width: 620px) { .pipeline { padding: 10px; border-radius: 18px; } }
+.arch-foot { margin: 12px 2px 0; text-align: right; font-size: 13.5px; }
+.arch-foot a { color: var(--muted); text-decoration: none; font-weight: 600; }
+.arch-foot a:hover { color: var(--accent); }
+.a-img.flat { filter: none; }
