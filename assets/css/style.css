@@ -549,3 +549,6 @@ td.best { background: #e7f0ff; color: #1e3a8a; border-radius: 6px; }
 .module p { grid-area: text; align-self: start; margin: 0; }
 .module-media { grid-area: media; }
 @media (max-width: 860px) { .module { grid-template-columns: 1fr; grid-template-areas: "title" "media" "text"; row-gap: 12px; } .module h3 { margin: 0; } }
+.arch-caption { color: var(--muted); font-size: 14.5px; line-height: 1.6; margin: 16px 4px 2px; }
+.arch-caption b { color: var(--ink-2); font-weight: 650; }
+.arch-caption sub, .arch-caption sup { font-size: .72em; }
