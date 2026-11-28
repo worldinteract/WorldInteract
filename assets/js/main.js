@@ -349,7 +349,7 @@
   }
 
   function setupMethodDemos() {
-    $$(".demo-media").forEach((box) => {
+    $$(".demo-media, .module-media").forEach((box) => {
       const v = $("video", box); v.muted = true; visibility.observe(v);
       const svg = $(".arrow-layer", box); if (!svg || !box.dataset.push) return;
       const p = JSON.parse(box.dataset.push);
