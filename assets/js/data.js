@@ -548,44 +548,6 @@ window.SITE = {
  ],
  "streamCompare": [
   {
-   "id": "e01_block_pillow",
-   "title": "Block & pillow",
-   "src": "assets/videos/stream_compare/e01_block_pillow.mp4",
-   "poster": "assets/videos/stream_compare/e01_block_pillow.jpg",
-   "pushes": 4,
-   "actions": [
-    "The light brown wooden block is pushed and slides across the ground, keeping its shape. it hits the off-white throw pillow, which squashes and springs back; the green and brown potted plant stays still.",
-    "The green and brown potted plant is pushed and slides across the ground, keeping its shape. it hits the off-white throw pillow, which squashes and springs back; the light brown wooden block stays still.",
-    "The light brown wooden block is pushed and slides across the ground, keeping its shape.",
-    "The light brown wooden block is pushed and slides across the ground, keeping its shape. it hits the green and brown potted plant, which slides across the ground; the off-white throw pillow stays still."
-   ],
-   "methods": [
-    "WorldInteract",
-    "StreamForce",
-    "RealWonder",
-    "FlashMotion"
-   ]
-  },
-  {
-   "id": "e03_rock_foamcushion",
-   "title": "Garden deck",
-   "src": "assets/videos/stream_compare/e03_rock_foamcushion.mp4",
-   "poster": "assets/videos/stream_compare/e03_rock_foamcushion.jpg",
-   "pushes": 4,
-   "actions": [
-    "The grey rock is pushed and slides across the ground, keeping its shape. it hits the blue foam cushion, which squashes and springs back; the silver watering can stays still.",
-    "The silver watering can is pushed and slides across the ground, keeping its shape. it hits the blue foam cushion, which squashes and springs back; the grey rock stays still.",
-    "The grey rock is pushed and slides across the ground, keeping its shape.",
-    "The grey rock is pushed and slides across the ground, keeping its shape. it hits the silver watering can, which slides across the ground; the blue foam cushion stays still."
-   ],
-   "methods": [
-    "WorldInteract",
-    "StreamForce",
-    "RealWonder",
-    "FlashMotion"
-   ]
-  },
-  {
    "id": "e08_mug_cushion",
    "title": "Mug & cushion",
    "src": "assets/videos/stream_compare/e08_mug_cushion.mp4",
@@ -615,24 +577,6 @@ window.SITE = {
     "The blue storage box is pushed and slides across the ground, keeping its shape. it hits the pink foam cube, which squashes and springs back; the yellow and red toy truck stays still.",
     "The yellow and red toy truck is pushed and slides across the ground, keeping its shape. it hits the pink foam cube, which squashes and springs back; the blue storage box stays still.",
     "The blue storage box is pushed and slides across the ground, keeping its shape."
-   ],
-   "methods": [
-    "WorldInteract",
-    "StreamForce",
-    "RealWonder",
-    "FlashMotion"
-   ]
-  },
-  {
-   "id": "e18_crate_zafu",
-   "title": "Yoga studio",
-   "src": "assets/videos/stream_compare/e18_crate_zafu.mp4",
-   "poster": "assets/videos/stream_compare/e18_crate_zafu.jpg",
-   "pushes": 3,
-   "actions": [
-    "The light brown crate is pushed and slides across the ground, keeping its shape. it hits the purple meditation cushion, which squashes and springs back; the light brown yoga block stays still.",
-    "The light brown yoga block is pushed and slides across the ground, keeping its shape. it hits the purple meditation cushion, which squashes and springs back; the light brown crate stays still.",
-    "The light brown crate is pushed and slides across the ground, keeping its shape."
    ],
    "methods": [
     "WorldInteract",
@@ -710,24 +654,6 @@ window.SITE = {
     "The pitcher is pushed and slides across the ground, the water inside sloshing.",
     "The toy truck is pushed and slides across the ground, keeping its shape. it hits the yellow rubber duck, which slides across the ground.",
     "The sand heap is pushed and part of it slides and spreads across the ground."
-   ],
-   "methods": [
-    "WorldInteract",
-    "StreamForce",
-    "RealWonder",
-    "FlashMotion"
-   ]
-  },
-  {
-   "id": "r19_container_container",
-   "title": "Food containers",
-   "src": "assets/videos/stream_compare/r19_container_container.mp4",
-   "poster": "assets/videos/stream_compare/r19_container_container.jpg",
-   "pushes": 3,
-   "actions": [
-    "One of the 2 clear and blue food containers is pushed and slides across the ground, keeping its shape. it hits one of the 2 clear and blue food containers, which slides across the ground.",
-    "One of the 2 clear and blue food containers is pushed and slides across the ground, keeping its shape. it hits one of the 2 clear and blue food containers, which slides across the ground.",
-    "One of the 2 clear and blue food containers is pushed and slides across the ground, keeping its shape."
    ],
    "methods": [
     "WorldInteract",
