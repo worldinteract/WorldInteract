@@ -624,20 +624,6 @@ window.SITE = {
    ]
   },
   {
-   "id": "e13_book_pillow",
-   "title": "Book & pillow",
-   "src": "assets/videos/stream_compare/e13_book_pillow.mp4",
-   "poster": "assets/videos/stream_compare/e13_book_pillow.jpg",
-   "pushes": 0,
-   "actions": [],
-   "methods": [
-    "WorldInteract",
-    "StreamForce",
-    "RealWonder",
-    "FlashMotion"
-   ]
-  },
-  {
    "id": "e18_crate_zafu",
    "title": "Yoga studio",
    "src": "assets/videos/stream_compare/e18_crate_zafu.mp4",
